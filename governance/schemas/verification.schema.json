@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AWGS Verification Schema",
+  "description": "验证记录结构定义",
+  "type": "object",
+  "required": [
+    "verification_id",
+    "task_id",
+    "checks",
+    "overall_result"
+  ],
+  "properties": {
+    "verification_id": {
+      "type": "string",
+      "pattern": "^VER-\\d{3,}$",
+      "description": "验证记录唯一编号"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-\\d{3,}$",
+      "description": "关联的任务编号"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "验证执行时间"
+    },
+    "executed_by": {
+      "type": "string",
+      "description": "执行验证的 Skill 或工具"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "requirement",
+          "method",
+          "status"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "pattern": "^CHK-[A-Z0-9]+-\\d{3,}$",
+            "description": "检查项唯一编号，格式 CHK-<域>-<序号>，如 CHK-G1-001"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": ["G1", "G2", "G3", "G4", "G5", "G6"],
+            "description": "对应的质量维度"
+          },
+          "requirement": {
+            "type": "string",
+            "description": "验收要求"
+          },
+          "method": {
+            "type": "string",
+            "description": "验证方法"
+          },
+          "command": {
+            "type": "string",
+            "description": "执行的命令（如果有）"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "NOT_RUN", "NOT_APPLICABLE"],
+            "description": "检查结果"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "证据描述"
+          },
+          "evidence_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "证据文件路径"
+          },
+          "exit_code": {
+            "type": "integer",
+            "description": "命令退出码（如果有）"
+          },
+          "defect_level": {
+            "type": "string",
+            "enum": ["BLOCKER", "MAJOR", "MINOR"],
+            "description": "缺陷等级（当 status 为 FAIL 时）"
+          },
+          "notes": {
+            "type": "string",
+            "description": "补充说明"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "检查执行时间"
+          }
+        }
+      },
+      "description": "检查项列表"
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total_checks", "passed", "failed", "not_run"],
+      "properties": {
+        "total_checks": {
+          "type": "integer",
+          "description": "总检查项数"
+        },
+        "passed": {
+          "type": "integer",
+          "description": "通过数"
+        },
+        "failed": {
+          "type": "integer",
+          "description": "失败数"
+        },
+        "not_run": {
+          "type": "integer",
+          "description": "未执行数"
+        },
+        "not_applicable": {
+          "type": "integer",
+          "description": "不适用数"
+        }
+      },
+      "description": "汇总统计"
+    },
+    "overall_result": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "CONDITIONAL_PASS",
+        "FAIL",
+        "INSUFFICIENT_EVIDENCE",
+        "NOT_RUN",
+        "PARTIAL"
+      ],
+      "description": "整体验证结果：取 N-004 规定的五种结论之一；PARTIAL 为历史兼容值，新记录不再使用"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "阻断项检查 ID 列表"
+    },
+    "majors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "重大缺陷检查 ID 列表"
+    },
+    "minors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "一般改进项检查 ID 列表"
+    },
+    "next_state": {
+      "type": "string",
+      "enum": ["DELIVER", "REPAIR", "ANALYZE", "ALIGN", "BLOCKED"],
+      "description": "建议的下一状态"
+    },
+    "evidence_collected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "收集的证据文件"
+    }
+  },
+  "additionalProperties": false
+}

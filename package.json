@@ -1,0 +1,38 @@
+{
+  "name": "cyber-hippocampus",
+  "version": "1.0.0",
+  "description": "Portable memory hub for AI agents: trigger-word Markdown memory, long-form notes, and skill tiering — with per-profile isolation and encrypted vaults. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "hippo": "bin/hippo.mjs",
+    "hippo-notes": "bin/hippo-notes.mjs",
+    "hippo-skills": "bin/hippo-skills.mjs"
+  },
+  "scripts": {
+    "index": "node bin/hippo.mjs index",
+    "lint": "node bin/hippo.mjs lint",
+    "eval": "node bin/hippo.mjs eval",
+    "stats": "node bin/hippo.mjs stats",
+    "doctor": "node bin/hippo.mjs doctor",
+    "test": "python3 -m pytest tests -q"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "protocols",
+    "governance/rules",
+    "governance/policies",
+    "skills",
+    "docs",
+    "install.sh",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adversarial Eval"
+  short_description: "强制明确判定与证据门禁验收，阻止 agent 用模糊措辞或自评通过敷衍交付"
+  default_prompt: "用 adversarial-eval 评估这个交付物：先定验收标准，再找致命缺陷，最后给出必须带证据的明确判定。"

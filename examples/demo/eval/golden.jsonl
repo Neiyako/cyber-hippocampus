@@ -1,0 +1,3 @@
+{"q":"我的偏好是什么","expect":["user/demo-profile.md"]}
+{"q":"别客套直接说","expect":["feedback/demo-no-fluff.md"]}
+{"q":"今天天气怎么样","expect":[],"maxScore":3.5}

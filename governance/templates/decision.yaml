@@ -1,0 +1,32 @@
+# AWGS 决策记录模板
+# 使用方法：复制为 .awgs/tasks/<TASK-ID>/decisions.yaml 并追加决策
+
+decisions:
+  - decision_id: DEC-001
+    task_id: TASK-001
+    topic: ""
+    question: ""
+    importance: ""
+    options:
+      - id: A
+        description: ""
+        pros:
+          - ""
+        cons:
+          - ""
+      - id: B
+        description: ""
+        pros:
+          - ""
+        cons:
+          - ""
+    recommendation: A
+    rationale:
+      - ""
+    impact:
+      - ""
+    status: proposed  # proposed | accepted_by_user | accepted_by_agent | rejected | superseded
+    source: user_confirmation  # user_confirmation | agent_judgment | project_convention | technical_constraint
+    user_answer: ""
+    timestamp: ""
+    notes: ""

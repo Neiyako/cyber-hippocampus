@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AWGS Decision Schema",
+  "description": "决策记录结构定义",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "task_id",
+    "topic",
+    "options",
+    "recommendation",
+    "rationale",
+    "status",
+    "source"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "pattern": "^DEC-\\d{3,}$",
+      "description": "决策唯一编号"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-\\d{3,}$",
+      "description": "关联的任务编号"
+    },
+    "topic": {
+      "type": "string",
+      "description": "决策主题"
+    },
+    "question": {
+      "type": "string",
+      "description": "需要决策的问题"
+    },
+    "importance": {
+      "type": "string",
+      "description": "为什么这个决策重要"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "选项标识"
+          },
+          "description": {
+            "type": "string",
+            "description": "选项描述"
+          },
+          "pros": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "优点"
+          },
+          "cons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "缺点"
+          }
+        }
+      },
+      "description": "可选方案"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "推荐的选项 ID"
+    },
+    "rationale": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "推荐理由"
+    },
+    "impact": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "决策影响范围"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "accepted_by_user",
+        "accepted_by_agent",
+        "rejected",
+        "superseded"
+      ],
+      "description": "决策状态"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "user_confirmation",
+        "agent_judgment",
+        "project_convention",
+        "technical_constraint"
+      ],
+      "description": "决策来源"
+    },
+    "user_answer": {
+      "type": "string",
+      "description": "用户的选择（当 source 为 user_confirmation 时）"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "决策时间"
+    },
+    "superseded_by": {
+      "type": "string",
+      "description": "如果被新决策取代，指向新决策 ID"
+    },
+    "notes": {
+      "type": "string",
+      "description": "补充说明"
+    }
+  },
+  "additionalProperties": false
+}

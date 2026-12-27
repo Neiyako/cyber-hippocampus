@@ -1,0 +1,49 @@
+# AWGS 任务计划模板
+# 使用方法：复制为 .awgs/tasks/<TASK-ID>/task.yaml 并填写
+
+task_id: TASK-001
+title: ""
+objective: ""
+task_type: ""  # 教案与教材 | 论文与研究报告 | 软件开发 | 数据分析 | 数学推导 | PPT与演示材料 | 普通信息任务
+
+deliverables:
+  - name: ""
+    format: ""  # pdf | py | tex | md | etc.
+    path: ""
+    description: ""
+
+constraints:
+  - ""
+
+assumptions:
+  - ""
+
+steps:
+  - id: STEP-001
+    name: ""
+    dependencies: []
+    status: PENDING
+    notes: ""
+
+acceptance_criteria:
+  - criterion: ""
+    method: ""
+    deliverable: ""
+
+risk_register:
+  - risk: ""
+    probability: ""  # LOW | MEDIUM | HIGH
+    impact: ""  # MINOR | MAJOR | BLOCKER
+    mitigation: ""
+
+status: INTAKE
+state_history:
+  - from: null
+    to: INTAKE
+    timestamp: ""
+    reason: "任务创建"
+
+unresolved_items: []
+
+created_at: ""
+updated_at: ""

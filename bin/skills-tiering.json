@@ -1,0 +1,11 @@
+{
+  "archiveRoot": "~/.config/agent/skills-archive",
+  "scanRoots": [
+    "~/.config/agent/skills",
+    "~/.agents/skills",
+    "~/.claude/skills",
+    "~/.codex/skills"
+  ],
+  "hot": [],
+  "families": []
+}

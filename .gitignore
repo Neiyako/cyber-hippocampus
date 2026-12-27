@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+profiles/
+keys/
+vaults/
+trash/
+hub.json
+*.key
+*.vault.json
+cache/
+.pytest_cache/
+skills-tiering.state.json
