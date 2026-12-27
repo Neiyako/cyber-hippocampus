@@ -76,6 +76,7 @@ const PROFILE_KEY_DIRS = ['user', 'feedback', 'project', 'reference'];
 export function ensureProfile(ctx, { description = '' } = {}) {
   const { PROFILE_DIR, MEM_DIR, PROFILE, HUB, HUB_CONFIG_FILE } = ctx;
   fs.mkdirSync(PROFILE_DIR, { recursive: true, mode: 0o700 });
+  if (PROFILE_DIR !== ctx.ROOT) fs.chmodSync(PROFILE_DIR, 0o700);
   for (const dir of PROFILE_KEY_DIRS) fs.mkdirSync(path.join(MEM_DIR, dir), { recursive: true, mode: 0o700 });
   const template = path.join(ctx.ROOT, 'templates', 'memory', '_template.md');
   if (fs.existsSync(template)) {

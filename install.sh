@@ -31,6 +31,7 @@ fi
 
 mkdir -p "$HUB"
 HUB="$(cd "$HUB" && pwd)"
+chmod 700 "$HUB"
 if [ "$REPO" != "$HUB" ]; then
   for dir in bin templates protocols docs skills; do
     rm -rf "${HUB:?}/$dir.new"
