@@ -876,7 +876,7 @@ function cmdDoctor() {
     add('profile-perms', (mode & 0o077) === 0, mode.toString(8));
   } catch { add('profile-perms', false, '无法读取权限'); }
   const keyPath = profileKeyPath(CTX);
-  add('vault-key', fs.existsSync(keyPath), fs.existsSync(keyPath) ? displayPath(keyPath) : '尚未生成（首次 seal 时生成）');
+  add('vault-key', true, fs.existsSync(keyPath) ? displayPath(keyPath) : '尚未生成（首次 seal 时生成）');
   for (const c of checks) console.log(`${c.ok ? 'OK  ' : 'FAIL'} ${c.name}${c.detail ? ` — ${c.detail}` : ''}`);
   const failed = checks.filter(c => !c.ok).length;
   console.log(`doctor: ${checks.length - failed} ok / ${failed} fail`);
